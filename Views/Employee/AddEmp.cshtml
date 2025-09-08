@@ -1,0 +1,42 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "Add Employee";
+}
+
+<form method="post">
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Add Employee</h2>
+        </div>
+        <hr />
+
+        <div class="mb-3 bg-dark" >
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3" bg-dark>
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3" bg-dark>
+           
+            <select asp-for="DepartmentID" asp-items="ViewBag.departments">
+                <option>Select department</option>
+            @*<label asp-for="DepartmentID"></label>
+            <input asp-for="DepartmentID" class="form-control" />
+            <span asp-validation-for="DepartmentID" class="text-danger"></span>*@
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary" style="width:150px" />Add Employee</button>
+
+        <a asp-controller="Employee" asp-action="Index" class="btn btn-secondary" style="width:150px">Back To The Table</a>
+    </div>
+</form>
+
